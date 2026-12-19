@@ -7,17 +7,14 @@
   "includes_private": false,
   "sources": {
     "github-prs.json": {
-      "path": "/Users/tbuddy/Documents/devin-month3-2026-12-18/data/github-prs.json",
       "sha256": "1a64167d4cd74bd4d0e6d662818ecb0f5d305029101b918d51fecce8e8440bf8",
       "bytes": 1017324
     },
     "github-issues.json": {
-      "path": "/Users/tbuddy/Documents/devin-month3-2026-12-18/data/github-issues.json",
       "sha256": "66b6feae50c24551b46948ba7cecad29e4d786132fe324c911a86f15768b1f54",
       "bytes": 593809
     },
     "token-usage.json": {
-      "path": "/Users/tbuddy/Documents/devin-month3-2026-12-18/data/token-usage.json",
       "sha256": "eae41d18c9c35f48e2498a94e3c27947cc82e60cd3229079e8a4a429085ad3b3",
       "bytes": 27589
     }
@@ -41,6 +38,7 @@
     "Marker source granularity (PR body vs constituent commit) is not preserved in this capture.",
     "No raw PR bodies, commit messages, email addresses, or chat transcripts are saved.",
     "No local Git commit receipts were captured for this month.",
+    "Source captures are held outside this repository; only their names and checksums are recorded.",
     "CSV cells starting with spreadsheet formula characters have an apostrophe prefix."
   ],
   "summary": {

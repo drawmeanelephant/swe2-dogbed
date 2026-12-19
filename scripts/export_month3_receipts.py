@@ -105,8 +105,9 @@ def load_capture(directory):
                          for name in row.get("agents", [])],
         })
     rows.sort(key=lambda row: (row["merged_at"], row["repository"], row["number"]))
-    sources = {name: {"path": str(directory / name),
-                      "sha256": hashlib.sha256((directory / name).read_bytes()).hexdigest(),
+    # Sources are named, not located: the captures live outside this repository,
+    # and recording absolute paths would publish this machine's home directory.
+    sources = {name: {"sha256": hashlib.sha256((directory / name).read_bytes()).hexdigest(),
                       "bytes": (directory / name).stat().st_size}
                for name in ("github-prs.json", "github-issues.json", "token-usage.json")}
     return rows, issues, tokens, sources, prs_capture
@@ -387,6 +388,7 @@ def main():
             "Marker source granularity (PR body vs constituent commit) is not preserved in this capture.",
             "No raw PR bodies, commit messages, email addresses, or chat transcripts are saved.",
             "No local Git commit receipts were captured for this month.",
+            "Source captures are held outside this repository; only their names and checksums are recorded.",
             "CSV cells starting with spreadsheet formula characters have an apostrophe prefix.",
         ],
     }
