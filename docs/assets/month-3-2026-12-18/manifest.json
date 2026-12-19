@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-18T23:57:25.889266+00:00",
+  "user": "drawmeanelephant",
+  "since": "2026-11-19",
+  "until": "2026-12-18",
+  "includes_private": false,
+  "sources": {
+    "github-prs.json": {
+      "path": "/Users/tbuddy/Documents/devin-month3-2026-12-18/data/github-prs.json",
+      "sha256": "1a64167d4cd74bd4d0e6d662818ecb0f5d305029101b918d51fecce8e8440bf8",
+      "bytes": 1017324
+    },
+    "github-issues.json": {
+      "path": "/Users/tbuddy/Documents/devin-month3-2026-12-18/data/github-issues.json",
+      "sha256": "66b6feae50c24551b46948ba7cecad29e4d786132fe324c911a86f15768b1f54",
+      "bytes": 593809
+    },
+    "token-usage.json": {
+      "path": "/Users/tbuddy/Documents/devin-month3-2026-12-18/data/token-usage.json",
+      "sha256": "eae41d18c9c35f48e2498a94e3c27947cc82e60cd3229079e8a4a429085ad3b3",
+      "bytes": 27589
+    }
+  },
+  "scope_checks": [
+    {
+      "scope": "user:drawmeanelephant",
+      "rest_count_verified": true
+    },
+    {
+      "scope": "author:drawmeanelephant",
+      "rest_count_verified": true
+    }
+  ],
+  "redaction": {
+    "retired_projects": 2
+  },
+  "limits": [
+    "PR coverage is owner-or-author account scope, merged within the UTC date window.",
+    "Markers are provenance evidence, not sole-authorship or quality claims.",
+    "Marker source granularity (PR body vs constituent commit) is not preserved in this capture.",
+    "No raw PR bodies, commit messages, email addresses, or chat transcripts are saved.",
+    "No local Git commit receipts were captured for this month.",
+    "CSV cells starting with spreadsheet formula characters have an apostrophe prefix."
+  ],
+  "summary": {
+    "merged_prs": 671,
+    "repositories": 23,
+    "devin_marker_prs": 357,
+    "factory_marker_prs": 1,
+    "no_recognized_agent_marker_prs": 313,
+    "additions": 1187863,
+    "deletions": 239708,
+    "changed_files": 13582
+  },
+  "files": {
+    "merged-prs.json": {
+      "sha256": "02b88801bb89b71014d35dfa0f2daad88baa15e41b1efe3a6713ea77134f5990",
+      "bytes": 367809
+    },
+    "merged-prs.csv": {
+      "sha256": "50416f5d88c3812bd52c4a78b067bccb18611151d81684f5f04a571a8487446f",
+      "bytes": 164127
+    },
+    "merged-prs.md": {
+      "sha256": "4690db94d7f2c8baa6b2f6fd7e9ac20145520efd7ed89f6e29382942bdbb8af6",
+      "bytes": 169200
+    },
+    "README.md": {
+      "sha256": "04ba4d67852c85db68994c28488259f029f66222dbd79f68e73d0cbdbac99a36",
+      "bytes": 752
+    }
+  }
+}

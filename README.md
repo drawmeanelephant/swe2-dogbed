@@ -1,10 +1,10 @@
 # THE COGNITION ANNALS
 
 A standalone showcase site for **dogbed** — the document compiler —
-rendered as a fifteen-page "phosphor CRT" museum of Cognition, Devin, and
+rendered as a sixteen-page "phosphor CRT" museum of Cognition, Devin, and
 the SWE model line (SWE-1 through SWE-2).
 
-One `page.knap` template + fifteen JSON files → fifteen HTML documents.
+One `page.knap` template + sixteen JSON files → sixteen HTML documents.
 One stylesheet. Zero JavaScript.
 
 ## Layout
@@ -18,6 +18,8 @@ data/*.json    one content file per page — Markdown + raw-HTML in JSON strings
 docs/          rendered output + style.css + assets
 build.sh       renders every page (temp-file + rename, like upstream docs)
 scripts/regen.py      rebuilds data/ledger.json + commits.json from live sources
+scripts/export_month3_receipts.py  composes the month-3 page from
+                      data/month-3-prose.md and the frozen monthly captures
 scripts/migrate_textile.py  the one-shot Textile→Markdown converter used for
                       the dogbed k4o/oliver bump (kept for reference)
 ```
@@ -54,6 +56,7 @@ cd docs && python3 -m http.server 8471
 | `commits` | every Devin-authored commit across local clones |
 | `debacle` | the wrong-model incident — a swe-2-high review served by terra |
 | `epilogue` | the sign-off — where the museum turns its lights off |
+| `month-3` | transmission 15 — the third month, its burn, and its receipts |
 
 ## Authoring notes (learned the hard way)
 
@@ -148,3 +151,36 @@ python3 -B -m unittest discover -s scripts -p 'test_harvest_closeout.py' -v
 python3 -B scripts/check_archive.py
 python3 -B scripts/check_archive.py --private-dir "$HOME/Documents/devin-closeout-2026-11-05"
 ```
+
+## The third month
+
+`month-3` covers November 19 through December 18, 2026: the work, the burn,
+and a public merged-PR inventory of its own.
+
+Public receipts live in `docs/assets/month-3-2026-12-18/`:
+
+- `merged-prs.md`: the readable inventory.
+- `merged-prs.csv`: spreadsheet export.
+- `merged-prs.json`: repository, number, title, URL, dates, merge SHA, and diff
+  counts for every merged PR.
+- `manifest.json`: scope, source checksums, limits, and totals.
+- `README.md`: what the export preserves and what it does not.
+
+The frozen captures the export reads, including the token telemetry and any
+project whose repository no longer exists, stay outside this repository. The
+export takes them as input and emits only published material:
+
+```
+python3 -B scripts/export_month3_receipts.py \
+    --capture-dir "$HOME/Documents/devin-month3-2026-12-18/data" \
+    --redact <retired-project>,<other-retired-project>
+./build.sh
+```
+
+`--redact` aggregates the named projects into a single unnamed row, and the
+export fails rather than write a page that still names one. Edit the article in
+`data/month-3-prose.md`; `data/month-3.json` is generated from it plus the
+generated book section.
+
+Unlike the November close-out, this export carries no local Git commit
+receipts. Only the GitHub capture was preserved for the month.

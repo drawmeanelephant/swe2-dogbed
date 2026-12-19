@@ -46,5 +46,6 @@ render ledger    "ANNALS // the burn ledger"
 render commits   "ANNALS // all the commits"
 render debacle   "ANNALS // the wrong-model debacle"
 render epilogue  "ANNALS // the sign-off"
+render month-3   "ANNALS // month three"
 
 echo "done — open docs/index.html"
