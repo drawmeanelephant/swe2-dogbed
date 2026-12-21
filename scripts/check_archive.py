@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from export_month3_receipts import verify_month3
 from harvest_closeout import ROOT, verify
 
 
@@ -67,7 +68,7 @@ def main():
     manifest, prs, local = verify(archive)
     sources = sorted((ROOT / "data").glob("*.json"))
     pages = {path.resolve(): Page(path.read_text()) for path in docs.glob("*.html")}
-    require(len(sources) == len(pages) == 15, "Expected fifteen sources and rendered pages")
+    require(len(sources) == len(pages) == 16, "Expected sixteen sources and rendered pages")
     local_links = 0
     for source in sources:
         data = json.loads(source.read_text())
@@ -100,6 +101,28 @@ def main():
         csv_rows = list(csv.DictReader(stream))
     require(len(csv_rows) == len(prs), "CSV lost PR rows")
     require({row["url"] for row in csv_rows} == {row["url"] for row in prs}, "CSV receipt set differs")
+    month3_archive = docs / "assets/month-3-2026-12-18"
+    month3_manifest, month3_prs = verify_month3(month3_archive)
+    month3_page = pages[(docs / "month-3.html").resolve()]
+    require(("h2", "THE OPERATOR'S BOOKS, MONTH THREE") in month3_page.headings,
+            "Month-3 book section did not render")
+    require(("h3", "EVERY MERGED PR, WITH ITS RECEIPT") in month3_page.headings,
+            "Month-3 receipt section did not render")
+    require(("h3", "THE RECORDS THAT SURVIVE UNINSTALL") in month3_page.headings,
+            "Month-3 export section did not render")
+    require(month3_manifest["includes_private"] is False, "Month-3 archive claims private records")
+    require(month3_manifest["redaction"]["retired_projects"] > 0, "Month-3 archive recorded no redaction")
+    for row in month3_prs:
+        require(month3_page.receipt_links.count(row["url"]) == 1,
+                "Month-3 PR receipt missing or duplicated in rendered inventory")
+        require(f'https://github.com/{row["repository"]}/commit/{row["merge_commit"]}' in month3_page.receipt_links,
+                "Month-3 merge commit link missing in rendered inventory")
+        require("body" not in row and "message" not in row, "Raw PR content in month-3 receipt")
+    with (month3_archive / "merged-prs.csv").open(newline="") as stream:
+        month3_csv = list(csv.DictReader(stream))
+    require(len(month3_csv) == len(month3_prs), "Month-3 CSV lost PR rows")
+    require({row["url"] for row in month3_csv} == {row["url"] for row in month3_prs},
+            "Month-3 CSV receipt set differs")
     if args.private_dir:
         _, all_prs, all_local = verify(args.private_dir)
         require(args.private_dir.stat().st_mode & 0o077 == 0, "Private directory permissions are too broad")
@@ -120,12 +143,13 @@ def main():
                 path = (site / name).resolve()
                 require(path.is_relative_to(site), "Offline snapshot path escapes its directory")
                 require(hashlib.sha256(path.read_bytes()).hexdigest() == checksum, "Offline site copy failed its checksum")
-            require(len(list(site.glob("*.html"))) == 15, "Offline site copy is incomplete")
+            require(len(list(site.glob("*.html"))) == 16, "Offline site copy is incomplete")
             print("PASS: complete offline site copy and all copied-file checksums.")
         print("PASS: private backup permissions, public/private separation, and master receipt checksums.")
-    print(f"PASS: 15 rendered pages, {local_links} local links, zero script tags.")
-    print(f"PASS: every one of {len(prs):,} public merged PRs renders once, with a merge-commit link.")
-    print("PASS: JSON, CSV, source totals, and SHA-256 checksums agree.")
+    print(f"PASS: 16 rendered pages, {local_links} local links, zero script tags.")
+    print(f"PASS: every one of {len(prs):,} November public merged PRs renders once, with a merge-commit link.")
+    print(f"PASS: every one of {len(month3_prs):,} month-3 public merged PRs renders once, with a merge-commit link.")
+    print("PASS: JSON, CSV, source totals, and SHA-256 checksums agree in both archives.")
     print("Public capture:", manifest["captured_at"])
 
 
